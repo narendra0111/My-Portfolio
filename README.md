@@ -1,8 +1,8 @@
-# 💻 Kunj Desai — Portfolio Website
+# 💻 Narendra Raghuwanshi — Portfolio Website
 Welcome to my personal portfolio website built with **React.js**, **Framer Motion**, and **modern UI design** principles.
-It showcases my work, projects, skills, and journey as a developer passionate about **AI, ML, and Web Technologies**.
+It showcases my work, projects, skills, and journey as a developer passionate about **AI, and Web Technologies**.
 
-🌐 **Website:** [[[kunj-Portfolio]]](https://kunj-desai.vercel.app/)
+🌐 **Website:** [[[Narendra's-Portfolio]]][https://my-portfolio-ten-gray-16.vercel.app/]
 
 🖼️ **Screenshots**
 <img width="1902" height="994" alt="Screenshot 2025-11-03 232447" src="https://github.com/user-attachments/assets/6f78ceb0-363c-41e8-9eb9-a26fa814e8ac" />
