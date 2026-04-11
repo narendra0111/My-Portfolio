@@ -62,7 +62,7 @@ export default function Home() {
             className="photo-frame"
           >
             <motion.img
-              src="/narendra-photo.png"
+              src="/NewPhoto.jpeg"
               alt="Narendra Raghuwanshi"
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -182,7 +182,7 @@ export default function Home() {
 
 
 
-      
+
 
     </section>
   )

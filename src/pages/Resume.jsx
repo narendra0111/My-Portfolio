@@ -230,7 +230,7 @@ export default function Resume() {
           }}
         >
           <iframe
-            src="/public/code_resume_narendra.pdf"
+            src="/Narendra.pdf"
             title="Narendra Raghuwanshi Resume"
             style={{
               width: "100%",
@@ -243,8 +243,8 @@ export default function Resume() {
 
         {/* Download Button */}
         <motion.a
-          href="/code_resume_narendra.pdf"
-          download
+          href="/Narendra.pdf"
+          download = "Narendra_Resume.pdf"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           style={{

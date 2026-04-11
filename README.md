@@ -1,9 +1,12 @@
-# Narendra Raghuwanshi — Portfolio 🚀
+# 💻 Narendra Raghuwanshi — Portfolio Website
 
-This is my personal portfolio website built using **React.js** and **Vite** to showcase my projects, skills, and experience as a **MERN Stack / Software Developer**.
+Welcome to my personal portfolio website built with **React.js**, **Vite**, **Framer Motion**, and modern UI design principles.  
+It showcases my projects, skills, and journey as a developer passionate about **MERN Stack, AI, and Web Technologies**.
 
 ## 🌐 Live Demo
-👉 [See My Portfolio](https://my-portfolio-ten-gray-16.vercel.app/)
+👉 https://my-portfolio-ten-gray-16.vercel.app/
+
+---
 
 ## 🛠 Tech Stack
 - React.js
@@ -14,16 +17,29 @@ This is my personal portfolio website built using **React.js** and **Vite** to s
 - Framer Motion
 - EmailJS
 
+---
+
 ## ✨ Features
-- Modern animated UI
-- Responsive design
-- Contact form with EmailJS
-- Projects, Skills, Resume sections
-- Deployed on Vercel
+- 🎨 Modern UI/UX with clean design
+- ⚡ Smooth animations using Framer Motion
+- 💼 Projects, Resume, and Contact sections
+- 📨 Functional contact form (EmailJS)
+- 📱 Fully responsive design
+- 🚀 Deployed on Vercel
+
+---
 
 ## 📂 Project Setup
 
 ```bash
-npm install
-npm run dev
+# Clone the repository
+git clone https://github.com/narendra0111/My-Portfolio
 
+# Navigate to project folder
+cd My-Portfolio
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
