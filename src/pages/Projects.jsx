@@ -4,6 +4,22 @@ import { Github, ExternalLink } from 'lucide-react'
 
 const PROJECTS = [
   {
+    title: 'AI-Habit-Tracker',
+    desc: 'AI Habit Tracker is a full-stack MERN application that helps users build and maintain positive habits through smart tracking and AI-powered insights. Integrated with Google Gemini AI, it provides personalized habit suggestions, weekly progress reports, and recovery plans to improve consistency.',
+    ss: '/AI-habit-tracker.png',
+    tech: ['React'],
+    live: 'https://ai-habit-tracker-eta.vercel.app/',
+    code: 'https://github.com/narendra0111/AI-Habit-Tracker'
+  },
+  {
+    title: 'Team-Task-Manager',
+    desc: 'Team Task Manager is a full-stack MERN application that helps teams organize projects, assign tasks, track progress, and collaborate efficiently through a clean and user-friendly interface.',
+    ss: '/Team.png',
+    tech: ['React'],
+    live: 'https://team-task-manager-production-e535.up.railway.app/',
+    code: 'https://github.com/narendra0111/Team-Task-Manager'
+  },
+  {
     title: 'Food-Delivery',
     desc: 'A React + Redux based food delivery website with category filters, cart management, and order summary.',
     ss: '/food.png',
