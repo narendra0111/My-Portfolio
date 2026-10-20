@@ -1,0 +1,15 @@
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local development files
+.DS_Store
+*.log
+
+# Build output
+# Keep dist tracked for now because your repository already uses it.

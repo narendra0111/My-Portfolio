@@ -46,6 +46,14 @@ const ROWS = [
 
 export default function Skills() {
   const stageRef = useRef();
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -53,29 +61,35 @@ export default function Skills() {
     const circles = Array.from(stage.querySelectorAll(".skill-circle"));
     const rect = stage.getBoundingClientRect();
     const placed = [];
+    const mobile = window.innerWidth <= 768;
+    const gapThreshold = mobile ? 12 : 40;
 
     const isOverlapping = (x, y, size) =>
       placed.some((p) => {
         const dx = p.x - x;
         const dy = p.y - y;
-        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + 40;
+        return Math.sqrt(dx * dx + dy * dy) < p.size / 2 + size / 2 + gapThreshold;
       });
 
     circles.forEach((circle) => {
-      const size = circle.offsetWidth;
+      const size = circle.offsetWidth || (mobile ? 72 : 110);
       let x, y, tries = 0;
+      const maxX = Math.max(10, rect.width - size - 15);
+      const maxY = Math.max(10, rect.height - size - 15);
+
       do {
-        x = Math.random() * (rect.width - size - 20);
-        y = Math.random() * (rect.height - size - 20);
+        x = Math.max(5, Math.random() * maxX);
+        y = Math.max(5, Math.random() * maxY);
         tries++;
-      } while (isOverlapping(x, y, size) && tries < 150);
+      } while (isOverlapping(x, y, size) && tries < 200);
 
       placed.push({ x, y, size });
       circle.style.left = `${x}px`;
       circle.style.top = `${y}px`;
 
-      const dx = (Math.random() - 0.5) * 100;
-      const dy = (Math.random() - 0.5) * 100;
+      const drift = mobile ? 35 : 100;
+      const dx = (Math.random() - 0.5) * drift;
+      const dy = (Math.random() - 0.5) * drift;
       circle.animate(
         [{ transform: "translate(0, 0)" }, { transform: `translate(${dx}px, ${dy}px)` }],
         {
@@ -86,7 +100,7 @@ export default function Skills() {
         }
       );
     });
-  }, []);
+  }, [isMobile]);
 
   return (
     <section className="skills-container" id="skills">
@@ -98,7 +112,7 @@ export default function Skills() {
         transition={{ duration: 1 }}
       >
         <h2 className="text-5xl text-cyan-400 font-semibold mb-3">My Skills</h2>
-        <div className="w-28 h-[2px] bg-cyan-400 mx-auto mb-6"></div>
+        <div className="w-28 h-[2px] bg-cyan-400 mx-auto mb-6 underline"></div>
         <p className="text-gray-400 text-lg max-w-xl mx-auto">
           ✨ Technical expertise blended with creativity — explore my core competencies below.
         </p>
@@ -113,7 +127,7 @@ export default function Skills() {
         transition={{ duration: 1.2, ease: "easeOut" }}
         style={{
           width: "100%",
-          height: "550px",
+          height: isMobile ? "460px" : "550px",
           borderRadius: "25px",
           background: "radial-gradient(circle at 50% 50%, #0a0a0a, #101010)",
           overflow: "hidden",
@@ -134,8 +148,8 @@ export default function Skills() {
               background: "rgba(0,255,255,0.12)",
             }}
             style={{
-              width: "110px",
-              height: "110px",
+              width: isMobile ? "72px" : "110px",
+              height: isMobile ? "72px" : "110px",
               borderRadius: "50%",
               position: "absolute",
               display: "flex",
@@ -153,11 +167,11 @@ export default function Skills() {
               src={s.logo}
               alt={s.name}
               style={{
-                width: "50px",
-                height: "50px",
+                width: isMobile ? "32px" : "50px",
+                height: isMobile ? "32px" : "50px",
                 objectFit: "contain",
                 filter: "drop-shadow(0 0 8px rgba(0,255,255,0.4)) brightness(1.2)",
-                marginBottom: "5px",
+                marginBottom: isMobile ? "2px" : "5px",
               }}
               whileHover={{
                 filter: "drop-shadow(0 0 12px rgba(0,255,255,0.9)) brightness(1.6)",
@@ -168,7 +182,7 @@ export default function Skills() {
             <span
               style={{
                 color: "rgba(180,255,255,0.9)",
-                fontSize: "13px",
+                fontSize: isMobile ? "10px" : "13px",
                 fontWeight: 500,
                 letterSpacing: "0.3px",
               }}

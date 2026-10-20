@@ -10,10 +10,13 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import NotFound from './pages/NotFound'
 import SkillNetwork from './pages/Skills'  
+import ScrollManager from './components/ScrollManager'
+import MobileBottomNav from './components/MobileBottomNav'
 
 export default function App() {
   return (
     <div className="app">
+      <ScrollManager />
       <Navbar />
       <main style={{ flex: 1 }}>
         <Routes>
@@ -31,6 +34,7 @@ export default function App() {
       <footer className="footer">
         © {new Date().getFullYear()} Narendra Raghuwanshi — Built with React
       </footer>
+      <MobileBottomNav />
     </div>
   )
 }

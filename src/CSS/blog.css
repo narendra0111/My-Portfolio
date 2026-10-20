@@ -95,3 +95,31 @@
   font-size: 0.7rem;
   color: #aaa;
 }
+
+@media (max-width: 768px) {
+  .blog-section {
+    padding: 2rem 1rem;
+  }
+
+  .blog-title {
+    font-size: 1.8rem;
+  }
+
+  .blog-sub {
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .blog-post {
+    padding: 1.3rem 1.1rem;
+  }
+
+  .post-title {
+    font-size: 1.1rem;
+  }
+}

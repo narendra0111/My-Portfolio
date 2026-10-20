@@ -19,10 +19,12 @@ export default function Navbar() {
   const navRef = useRef(null);
   const linksRef = useRef(null);
 
-  // Check if links overflow nav width (to show hamburger)
+  // Check if links overflow nav width or viewport is mobile width (to show hamburger)
   const checkOverflow = () => {
-    if (!navRef.current || !linksRef.current) return;
-    setShowButton(linksRef.current.scrollWidth > navRef.current.offsetWidth);
+    if (!navRef.current) return;
+    const isMobileWidth = window.innerWidth <= 868;
+    const isOverflow = linksRef.current && linksRef.current.scrollWidth > navRef.current.offsetWidth;
+    setShowButton(isMobileWidth || isOverflow);
   };
 
   useEffect(() => {
@@ -36,6 +38,7 @@ export default function Navbar() {
       {/* --- Navbar --- */}
       <nav
         ref={navRef}
+        className="navbar-main"
         style={{
           position: "sticky",
           top: 0,

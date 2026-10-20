@@ -81,21 +81,6 @@
   justify-content: center; /* ensures icons are centered */
 }
 
-@media (max-width: 768px) {
-  .home-title {
-    font-size: 2.2rem;
-    white-space: normal; /* allows wrap on small screens */
-  }
-
-  .home-name {
-    font-size: 0.9em;
-  }
-}
-
-
-
-
-
 .bottom-links {
   display: flex;
   justify-content: center;
@@ -104,10 +89,144 @@
   flex-wrap: wrap;
 }
 
-/* On small screens, stack them */
 @media (max-width: 768px) {
+  .home-section {
+    padding: 2rem 1rem 1.5rem;
+    gap: 2rem;
+    overflow-x: hidden;
+  }
+
+  .home-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.8rem;
+    justify-content: center;
+  }
+
+  .photo-container {
+    flex: 0 0 auto;
+    width: 250px;
+    height: 250px;
+    margin: 0 auto;
+  }
+
+  .photo-ring {
+    width: 240px;
+    height: 240px;
+  }
+
+  .photo-frame {
+    width: 210px;
+    height: 210px;
+  }
+
+  .home-info {
+    min-width: 0;
+    width: 100%;
+    text-align: center;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-title {
+    font-size: clamp(1.6rem, 5.5vw, 2.1rem);
+    white-space: normal;
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: normal;
+    margin-bottom: 0.5rem;
+  }
+
+  .home-name {
+    font-size: 0.95em;
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .typing-effect {
+    font-size: 0.95rem;
+    max-width: 100%;
+    white-space: normal;
+    border-right: none;
+    text-align: center;
+    animation: none;
+    line-height: 1.4;
+  }
+
+  .profession-tags {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .profession-tag {
+    font-size: 0.85rem;
+    padding: 6px 12px;
+  }
+
+  .info-cards {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 0.8rem;
+    flex-direction: column;
+    max-width: 360px;
+  }
+
+  .info-card {
+    width: 100%;
+    padding: 10px 14px;
+    word-break: break-word;
+    box-sizing: border-box;
+  }
+
   .bottom-links {
     flex-direction: column;
-    gap: 3rem;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .quick-links {
+    margin-top: 0;
+  }
+
+  .quick-links-title {
+    font-size: 1.3rem;
+  }
+
+  .quick-links-list {
+    gap: 1.2rem;
+  }
+
+  .quick-link-img {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-title {
+    font-size: 1.85rem;
+  }
+
+  .photo-container {
+    width: 220px;
+    height: 220px;
+  }
+
+  .photo-ring {
+    width: 210px;
+    height: 210px;
+  }
+
+  .photo-frame {
+    width: 185px;
+    height: 185px;
+  }
+
+  .info-card {
+    width: 100%;
+    flex: 1 1 100%;
   }
 }
