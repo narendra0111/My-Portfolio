@@ -56,7 +56,7 @@ export default function Certificates() {
   const [selectedCert, setSelectedCert] = useState(null);
 
   return (
-    <section className="container" style={{ padding: "40px 0" }}>
+    <section className="container" id="certificates" style={{ padding: "40px 0" }}>
       <div className="card" style={{ background: "#111", borderRadius: 12, padding: 24 }}>
         <h2 style={{ fontSize: "1.8rem", color: "#fff", marginBottom: 4 }}>Certificates 🏅</h2>
         <p className="lead" style={{ color: "#aaa" }}>
@@ -119,6 +119,8 @@ export default function Certificates() {
                 <img
                   src={c.img}
                   alt={c.title}
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     width: "100%",
                     height: 160,

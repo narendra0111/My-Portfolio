@@ -5,7 +5,8 @@ import "../CSS/About.css";
 
 const AboutMe = () => {
   return (
-    <div
+    <section
+      id="about"
       style={{
         minHeight: "100vh",
         width: "100%",
@@ -41,22 +42,34 @@ const AboutMe = () => {
         {/* --- Description --- */}
         <p
           style={{
-            fontSize: "1.1rem",
-            color: "rgba(255,255,255,0.85)",
-            marginBottom: "1rem",
+            fontSize: "1.08rem",
+            color: "rgba(255,255,255,0.9)",
+            marginBottom: "1.2rem",
+            lineHeight: 1.7,
           }}
         >
-          Hi, I’m <strong>Narendra Raghuwanshi</strong> — a B.Tech student with a strong interest in{" "}
-          <strong>Information Technology</strong> and a passion for working on{" "}
-          <strong>challenging, real-world projects.</strong> I am motivated to apply my skills and knowledge by contributing to projects that promote continuous learning, professional growth, and practical problem-solving.
+          Hi, I’m <strong>Narendra Raghuwanshi</strong> — a final-year Information Technology student and software developer based in Indore, India. I specialize in building full-stack web applications and applying modern technologies to solve practical, real-world problems.
         </p>
 
-        <p style={{ fontSize: "1.1rem", color: "rgba(255,255,255,0.8)" }}>
-          Beyond coding, I enjoy exploring web development, design, and interactive user experiences, and I like combining creativity with technical thinking to build engaging solutions. My goal is to grow as a developer by working on meaningful projects that enhance both technical expertise and professional skills.
+        <p
+          style={{
+            fontSize: "1.05rem",
+            color: "rgba(255,255,255,0.8)",
+            marginBottom: "1.2rem",
+            lineHeight: 1.7,
+          }}
+        >
+          I believe great software is a blend of clean architecture, thoughtful design, and practical utility. Whether engineering full-stack MERN applications, integrating generative AI, or optimizing algorithms, I enjoy writing clean, maintainable code that delivers intuitive and reliable user experiences.
         </p>
 
-        <p>
-           I am currently a 4th-year B.Tech student specializing in Information Technology, with hands-on experience in web development, databases, and core software development concepts. I am familiar with modern development tools and technologies and have worked on academic and personal projects. I am actively seeking internship opportunities where I can enhance my technical skills, gain industry exposure, and contribute to real-world, technology-driven solutions.
+        <p
+          style={{
+            fontSize: "1.05rem",
+            color: "rgba(255,255,255,0.8)",
+            lineHeight: 1.7,
+          }}
+        >
+          I value collaboration, continuous learning, and thoughtful engineering. I am actively seeking software engineering internships and full-time opportunities where I can contribute to meaningful products and grow alongside experienced mentors and great teams.
         </p>
 
         {/* --- Education Section --- */}
@@ -222,7 +235,7 @@ const AboutMe = () => {
           </div>
         </motion.div>
       </motion.div>
-    </div>
+    </section>
   );
 };
 

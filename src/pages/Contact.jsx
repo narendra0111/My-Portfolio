@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "emailjs-com";
+import { Mail, Copy, Check } from "lucide-react";
 
 import githubLogo from "../../public/github.png";
 import linkedinLogo from "../../public/linkedin.png";
@@ -20,6 +21,13 @@ export default function Contact() {
     message: "",
   });
   const [status, setStatus] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText("narendraraghuwanshi8192@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -76,7 +84,7 @@ export default function Contact() {
   ];
 
   return (
-    <section className="contact-section">
+    <section className="contact-section" id="contact">
       <motion.h1
         initial={{ opacity: 0, y: -15 }}
         animate={{ opacity: 1, y: 0 }}
@@ -94,6 +102,27 @@ export default function Contact() {
       >
         Whether it’s a new project, a collaboration, or just to say hi — I’d love to hear from you!
       </motion.p>
+
+      {/* 1-Click Copy Email Pill */}
+      <motion.div
+        className="direct-email-pill"
+        onClick={handleCopyEmail}
+        whileHover={{ scale: 1.03 }}
+        whileTap={{ scale: 0.97 }}
+        title="Click to copy email address"
+      >
+        <Mail size={16} color="var(--accent, #00b4ff)" />
+        <span>narendraraghuwanshi8192@gmail.com</span>
+        {copied ? (
+          <span className="copied-tag">
+            <Check size={13} color="#00ff88" strokeWidth={2.5} /> Copied!
+          </span>
+        ) : (
+          <span className="copy-action">
+            <Copy size={13} /> Copy
+          </span>
+        )}
+      </motion.div>
 
       {/* Quick Links */}
       <motion.div className="contact-links">
