@@ -142,3 +142,50 @@
     gap: 8px;
   }
 }
+
+/* Projects Filter Pills */
+.projects-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 26px;
+  align-items: center;
+}
+
+.filter-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #9aa0a6;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.filter-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: rgba(0, 180, 255, 0.3);
+}
+
+.filter-btn.active {
+  background: rgba(0, 180, 255, 0.14);
+  border-color: var(--accent, #00b4ff);
+  color: var(--accent, #00b4ff);
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(0, 180, 255, 0.15);
+}
+
+.filter-count {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+}

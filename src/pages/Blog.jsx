@@ -63,6 +63,7 @@ export default function Blog() {
   return (
     <motion.section
       className="blog-section"
+      id="blog"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}

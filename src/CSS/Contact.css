@@ -123,3 +123,50 @@
     max-width: 100%;
   }
 }
+
+/* Direct Email Copy Pill */
+.direct-email-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 180, 255, 0.25);
+  border-radius: 30px;
+  padding: 8px 18px;
+  margin-bottom: 2rem;
+  cursor: pointer;
+  color: #e6eef8;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.direct-email-pill:hover {
+  background: rgba(0, 180, 255, 0.08);
+  border-color: var(--accent, #00b4ff);
+  box-shadow: 0 0 16px rgba(0, 180, 255, 0.2);
+}
+
+.copy-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--accent, #00b4ff);
+  background: rgba(0, 180, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 12px;
+}
+
+.copied-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #00ff88;
+  background: rgba(0, 255, 136, 0.1);
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}

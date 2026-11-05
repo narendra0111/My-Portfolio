@@ -1,5 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+import { FolderGit2, FileText, Mail, ArrowDown, Copy, Check } from 'lucide-react'
+import { useActiveSection } from '../context/ActiveSectionContext'
 import "../CSS/Home.css"
 import '../index.css' 
 
@@ -13,13 +15,22 @@ import instagramLogo from '../../public/insta.png'
 import facebookLogo from '../../public/facebook.png'
 import leetcodeLogo from '../../public/LeetCode.png'
 export default function Home() {
-  const professions = [
-    'AI Enthusiast',
-    'MERN Stack Developer',
-    "Problem Solver",
-    'JavaScript Lover',
-    'Computer Vision Researcher',
-    'Open Source Learner',
+  const { scrollToSection } = useActiveSection()
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('narendraraghuwanshi8192@gmail.com')
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  const focusAreas = [
+    'Full-Stack MERN',
+    'Applied AI & GenAI',
+    'Modern JavaScript',
+    'DSA & Problem Solving',
+    'Computer Vision',
+    'Open Source Contributor',
   ]
 
   const quickLinks = [
@@ -33,7 +44,7 @@ export default function Home() {
   ]
 
   return (
-    <section className="home-section">
+    <section className="home-section" id="home">
       {/* Typing Effect Styles */}
       <style>
         {`
@@ -79,6 +90,17 @@ export default function Home() {
           transition={{ duration: 1 }}
           className="home-info"
         >
+          {/* Availability Status Badge */}
+          <motion.div
+            className="status-badge"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="status-dot"></span>
+            <span>Available for Opportunities • 2025/2026</span>
+          </motion.div>
+
           <h1 className="home-title">
             Hi, I’m{' '}
             <motion.span
@@ -95,27 +117,83 @@ export default function Home() {
             MERN Stack Developer | Software Developer | Tech Explorer
           </p>
 
-          {/* Profession Tags */}
+          {/* Focus Area Tags */}
           <motion.div className="profession-tags">
-            {professions.map((role, i) => (
-              <motion.div key={i} whileHover={{ scale: 1.05, background: 'linear-gradient(90deg,var(--accent),var(--accent-2))' }} transition={{ type: 'spring', stiffness: 200 }} className="profession-tag">
-                {role}
+            {focusAreas.map((role, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ y: -2 }}
+                transition={{ type: 'spring', stiffness: 300 }}
+                className="profession-tag"
+              >
+                <span className="tag-dot"></span>
+                <span>{role}</span>
               </motion.div>
             ))}
           </motion.div>
 
           {/* Info Cards */}
           <motion.div className="info-cards">
-            {[
-              { label: '📍 Location', value: 'Indore, Madhya Pradesh, India' },
-              //{ label: '💼 Expertise', value: 'Web Development, Problem Solving' },
-              { label: '📧 Contact', value: 'narendraraghuwanshi8192@gmail.com' },
-            ].map((info, i) => (
-              <motion.div key={i} whileHover={{ y: -4, scale: 1.05 }} transition={{ type: 'spring', stiffness: 250 }} className="info-card">
-                <strong>{info.label}</strong>
-                <p>{info.value}</p>
-              </motion.div>
-            ))}
+            <motion.div
+              whileHover={{ y: -4, scale: 1.03 }}
+              transition={{ type: 'spring', stiffness: 250 }}
+              className="info-card"
+            >
+              <strong>📍 Location</strong>
+              <p>Indore, Madhya Pradesh, India</p>
+            </motion.div>
+
+            <motion.div
+              whileHover={{ y: -4, scale: 1.03 }}
+              transition={{ type: 'spring', stiffness: 250 }}
+              className="info-card clickable"
+              onClick={handleCopyEmail}
+              title="Click to copy email address"
+            >
+              <strong>📧 Contact</strong>
+              <p style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                <span>narendraraghuwanshi8192@gmail.com</span>
+                {copied ? (
+                  <Check size={14} color="#00ff88" strokeWidth={2.5} />
+                ) : (
+                  <Copy size={13} style={{ opacity: 0.7 }} />
+                )}
+              </p>
+            </motion.div>
+          </motion.div>
+
+          {/* Primary CTA Buttons */}
+          <motion.div
+            className="hero-cta-group"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+          >
+            <button
+              type="button"
+              onClick={() => scrollToSection("projects")}
+              className="hero-btn primary"
+            >
+              <FolderGit2 size={16} />
+              <span>View Projects</span>
+              <ArrowDown size={14} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("resume")}
+              className="hero-btn secondary"
+            >
+              <FileText size={16} />
+              <span>Resume</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              className="hero-btn secondary"
+            >
+              <Mail size={16} />
+              <span>Get in Touch</span>
+            </button>
           </motion.div>
         </motion.div>
       </div>

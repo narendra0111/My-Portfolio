@@ -1,16 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
-import { NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { useActiveSection } from "../context/ActiveSectionContext";
 
 const links = [
-  { label: "Home", to: "/" },
-  { label: "Projects", to: "/projects" },
-  { label: "Skills", to: "/skills" },
-  { label: "Certificates", to: "/certificates" },
-  { label: "Blog", to: "/blog" },
-  { label: "Resume", to: "/resume" },
-  { label: "About Me", to: "/about" },
-  { label: "Contact", to: "/contact" },
+  { label: "Home", id: "home" },
+  { label: "Projects", id: "projects" },
+  { label: "Skills", id: "skills" },
+  { label: "Certificates", id: "certificates" },
+  { label: "Blog", id: "blog" },
+  { label: "Resume", id: "resume" },
+  { label: "About Me", id: "about" },
+  { label: "Contact", id: "contact" },
 ];
 
 export default function Navbar() {
@@ -18,12 +18,14 @@ export default function Navbar() {
   const [showButton, setShowButton] = useState(false);
   const navRef = useRef(null);
   const linksRef = useRef(null);
+  const { activeSection, scrollToSection } = useActiveSection();
 
   // Check if links overflow nav width or viewport is mobile width (to show hamburger)
   const checkOverflow = () => {
     if (!navRef.current) return;
     const isMobileWidth = window.innerWidth <= 868;
-    const isOverflow = linksRef.current && linksRef.current.scrollWidth > navRef.current.offsetWidth;
+    const isOverflow =
+      linksRef.current && linksRef.current.scrollWidth > navRef.current.offsetWidth;
     setShowButton(isMobileWidth || isOverflow);
   };
 
@@ -32,6 +34,12 @@ export default function Navbar() {
     window.addEventListener("resize", checkOverflow);
     return () => window.removeEventListener("resize", checkOverflow);
   }, []);
+
+  const handleLinkClick = (e, id) => {
+    e.preventDefault();
+    scrollToSection(id);
+    setIsOpen(false);
+  };
 
   return (
     <>
@@ -48,13 +56,23 @@ export default function Navbar() {
           alignItems: "center",
           padding: "1rem 2rem",
           borderBottom: "1px solid rgba(255,255,255,0.1)",
-          background: "rgba(0,0,0,0.6)",
-          backdropFilter: "blur(10px)",
+          background: "rgba(0,0,0,0.75)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
           fontFamily: "inherit",
         }}
       >
         {/* Logo */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div
+          onClick={(e) => handleLinkClick(e, "home")}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            cursor: "pointer",
+            userSelect: "none",
+          }}
+        >
           <motion.div
             className="logo"
             initial={{ scale: 0 }}
@@ -87,27 +105,28 @@ export default function Navbar() {
             flexGrow: 1,
           }}
         >
-          {links.map((l) => (
-            <NavLink
-              key={l.to}
-              to={l.to}
-              end
-              style={{
-                position: "relative",
-                fontSize: "0.95rem",
-                textDecoration: "none",
-                color: "white",
-                fontWeight: 500,
-              }}
-            >
-              {({ isActive }) => (
+          {links.map((l) => {
+            const isActive = activeSection === l.id;
+            return (
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                onClick={(e) => handleLinkClick(e, l.id)}
+                style={{
+                  position: "relative",
+                  fontSize: "0.95rem",
+                  textDecoration: "none",
+                  color: "white",
+                  fontWeight: 500,
+                  cursor: "pointer",
+                }}
+              >
                 <motion.div
                   whileHover={{
-                    scale: 1.1,
+                    scale: 1.08,
                     color: "var(--accent)",
-                    textShadow: "0 0 8px var(--accent)",
                   }}
-                  transition={{ duration: 0.3 }}
+                  transition={{ duration: 0.2 }}
                   style={{
                     display: "flex",
                     flexDirection: "column",
@@ -115,44 +134,55 @@ export default function Navbar() {
                   }}
                 >
                   <motion.span
-                    animate={{ color: isActive ? "var(--accent)" : "white" }}
-                    transition={{ duration: 0.3 }}
+                    animate={{
+                      color: isActive ? "var(--accent)" : "white",
+                      fontWeight: isActive ? 600 : 500,
+                    }}
+                    transition={{ duration: 0.2 }}
                   >
                     {l.label}
                   </motion.span>
                   {isActive && (
                     <motion.div
-                      layoutId="underline"
+                      layoutId="desktop-navbar-underline"
                       initial={{ opacity: 0, y: 5 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3 }}
                       style={{
-                        width: "70%",
+                        width: "100%",
                         height: "2px",
                         marginTop: "4px",
                         borderRadius: "1px",
                         backgroundColor: "var(--accent)",
-                        boxShadow: "0 0 6px var(--accent)",
+                        boxShadow: "0 0 8px var(--accent)",
                       }}
                     />
                   )}
                 </motion.div>
-              )}
-            </NavLink>
-          ))}
+              </a>
+            );
+          })}
         </div>
 
-        {/* Hamburger */}
+        {/* Hamburger for mobile & tablet */}
         {showButton && (
           <div className="mobile-btn">
             <button
+              aria-label="Toggle navigation menu"
               style={{
-                background: "none",
-                border: "none",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid rgba(255, 255, 255, 0.1)",
                 color: "#fff",
-                fontSize: "1.8rem",
+                fontSize: "1.5rem",
                 cursor: "pointer",
                 zIndex: 10000,
+                width: 42,
+                height: 42,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                borderRadius: 10,
+                transition: "all 0.2s ease",
               }}
               onClick={() => setIsOpen(!isOpen)}
             >
@@ -162,7 +192,7 @@ export default function Navbar() {
         )}
       </nav>
 
-      {/* --- Mobile Dropdown Menu --- */}
+      {/* --- Mobile Dropdown Menu (on tablet / narrow screen) --- */}
       <AnimatePresence>
         {isOpen && showButton && (
           <motion.div
@@ -177,6 +207,7 @@ export default function Navbar() {
               height: "100vh",
               background: "rgba(0,0,0,0.95)",
               backdropFilter: "blur(12px)",
+              WebkitBackdropFilter: "blur(12px)",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
@@ -186,6 +217,7 @@ export default function Navbar() {
             }}
           >
             <button
+              aria-label="Close navigation menu"
               style={{
                 position: "absolute",
                 top: "1rem",
@@ -201,24 +233,31 @@ export default function Navbar() {
               ✕
             </button>
 
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                onClick={() => setIsOpen(false)}
-                style={{
-                  color: "#fff",
-                  textDecoration: "none",
-                  padding: "1rem 0",
-                  width: "100%",
-                  textAlign: "center",
-                  fontSize: 16,
-                  borderBottom: "1px solid rgba(255,255,255,0.05)",
-                }}
-              >
-                {l.label}
-              </NavLink>
-            ))}
+            {links.map((l) => {
+              const isActive = activeSection === l.id;
+              return (
+                <a
+                  key={l.id}
+                  href={`#${l.id}`}
+                  onClick={(e) => handleLinkClick(e, l.id)}
+                  style={{
+                    color: isActive ? "var(--accent, #00b4ff)" : "#e6eef8",
+                    textDecoration: "none",
+                    padding: "1.1rem 0",
+                    width: "100%",
+                    textAlign: "center",
+                    fontSize: "1.08rem",
+                    fontWeight: isActive ? 600 : 400,
+                    borderBottom: "1px solid rgba(255,255,255,0.06)",
+                    background: isActive ? "rgba(0, 180, 255, 0.08)" : "transparent",
+                    cursor: "pointer",
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  {l.label}
+                </a>
+              );
+            })}
           </motion.div>
         )}
       </AnimatePresence>

@@ -3,8 +3,6 @@
 node_modules/
 
 # Environment variables and secrets
-.env
-.env.*
 !.env.example
 
 # Local development files
@@ -13,3 +11,4 @@ node_modules/
 
 # Build output
 # Keep dist tracked for now because your repository already uses it.
+config.bat
